@@ -247,6 +247,13 @@ local function lockout()
   return #hour, #day, nextAt
 end
 
+-- for other ETA addons (GoldETA): instances this hour, the hour limit, and when the next one is free (or nil)
+InstanceETA_Lockout = function()
+  if not DB or type(DB.runs) ~= "table" then return nil end
+  local h, _, nextAt = lockout()
+  return h, DB.hourLimit or 5, nextAt
+end
+
 -- hvor laenge en run stadig taeller med i graensen
 local function lockLeft(r)
   if not counts(r) then return nil end
